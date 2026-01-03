@@ -8,7 +8,7 @@ use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader, BufWriter};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::{Mutex, broadcast, mpsc, oneshot};
 use tokio::task::JoinHandle;
-use tracing::{debug, error, info, instrument, trace, warn};
+use tracing::{debug, info, instrument, trace, warn};
 use uuid::Uuid;
 
 #[derive(Debug, Error)]
@@ -227,7 +227,6 @@ struct ClientState {
 
 #[derive(Debug, Clone)]
 struct ClientConnection {
-    addr: SocketAddr,
     tx: mpsc::Sender<OutboundRequest>,
 }
 
@@ -345,7 +344,7 @@ async fn handle_client(
                         state.uuid = Some(uuid);
                         state.registered = true;
                         let mut lock = registry.lock().await;
-                        lock.clients.insert(uuid, ClientConnection { addr, tx: tx.clone() });
+                        lock.clients.insert(uuid, ClientConnection { tx: tx.clone() });
                         info!(%addr, %uuid, "client registered");
                         send_json(&mut writer, &ServerMessage::Registered { ok: true }).await?;
                     }
