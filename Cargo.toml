@@ -1,0 +1,18 @@
+[package]
+name = "curtain_bridge"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.39", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.8", features = ["v4", "serde"] }
+thiserror = "2.0.17"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+rand = "0.8"
+
+[lib]
+name = "curtain_bridge"
+path = "src/lib.rs"
